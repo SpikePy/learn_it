@@ -1032,20 +1032,6 @@
       </p>
     </header>
 
-        <!-- CONNECTION PROFILE SWITCHER -->
-    <div class="conn-bar" id="connBar">
-      <div class="conn-group">
-        <span class="conn-lbl">Leitung simulieren:</span>
-        <button class="conn-btn active" data-profile="measured" type="button">📡 Kabel • Echte Messung (PŸUR)</button>
-        <button class="conn-btn fiber" data-profile="fiber300" type="button">🚀 Glasfaser 300 (Modell)</button>
-        <button class="conn-btn vdsl" data-profile="vdsl50" type="button">☎️ VDSL • Echte Messung (Telekom)</button>
-      </div>
-      <label class="compare-toggle">
-        <input type="checkbox" id="compareCheck" checked />
-        <span>📊 Direkt-Vergleich einblenden</span>
-      </label>
-    </div>
-
     <div class="compare-panel open" id="comparePanel">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <h3 style="font-size:1.05rem;">📊 Direkt-Vergleich: Glasfaser 300 Mbit/s vs. PŸUR Kabel vs. Telekom VDSL</h3>
@@ -1088,16 +1074,12 @@
         <div id="unifiedChartBody"></div>
       </div>
 
-      <div class="cmp-grid" id="cmpGrid"></div>
       <div class="cmp-note">
         💡 <strong>Praxis-Erkenntnisse aus deinen beiden echten Live-Messungen (PŸUR Kabel vs. Telekom VDSL):</strong><br>
         1) <strong>Gesamt-Ladezeit fast identisch — VDSL sogar minimal schneller:</strong> Auf deiner echten <strong>Telekom-VDSL-Leitung</strong> lädt die komplette Seite in <strong>361,4 ms</strong> (36 Requests) vs. <strong>380,4 ms</strong> auf <strong>PŸUR Kabel</strong> — obwohl VDSL einen kalten DNS-Lookup hatte (<code>22,7 ms</code>, daher TTFB <code>88,4 ms</code> vs. <code>69,9 ms</code>)!<br>
         2) <strong>Latenz schlägt Bandbreite:</strong> Bei einer 446-KB-Webseite machen 50 vs. 100 vs. 300 Mbit/s kaum Unterschied. Entscheidend sind <strong>DNS, TCP+TLS-Handshake</strong> (VDSL <code>45,5 ms</code>, Kabel <code>44,0 ms</code>) und <strong>Third-Party-Skripte</strong> (<code>consentmanager.net</code> braucht <code>165,5 ms</code>).
       </div>
     </div>
-
-    <!-- KPI STRIP -->
-    <div class="kpi-grid" id="kpiGrid"></div>
 
     <!-- SECTION 1: ZEITREISE PLAYER -->
     <section id="zeitreise">
@@ -1494,27 +1476,7 @@
       let MAX_MS_CUR = curDataset.maxMs;
 
 
-      // 1. KPI Strip & Comparison Panel
-      function renderKpis() {
-        const nav = curDataset.nav;
-        const p = curDataset.profile;
-        const kpis = [
-          { val: nav.ttfb + ' ms', label: 'TTFB (Erstes Byte)', sub: `TCP ${nav.tcp}ms + TLS ${nav.tls}ms`, color: '#f59e0b' },
-          { val: nav.fcp + ' ms', label: 'First Contentful Paint', sub: 'Erster Text & Layout sichtbar', color: '#10b981' },
-          { val: nav.lcp + ' ms', label: 'Largest Contentful Paint', sub: 'Hauptbild gerendert', color: '#22d3ee' },
-          { val: nav.dcl + ' ms', label: 'DOMContentLoaded', sub: `${DATA.dom.totalNodes} HTML-Elemente`, color: '#3b82f6' },
-          { val: nav.load + ' ms', label: 'Vollständig geladen', sub: p.isSimulated ? p.badge : `${DATA.requests.length} Requests (${nav.protocol})`, color: '#a78bfa' },
-          { val: (totalBytes / 1024).toFixed(0) + ' KB', label: 'Übertragen', sub: 'HTML 81 % komprimiert', color: '#f43f5e' }
-        ];
-        document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
-          <div class="kpi-card">
-            <div class="kpi-val" style="color:${k.color}">${k.val}</div>
-            <div class="kpi-label">${k.label}</div>
-            <div class="kpi-sub">${k.sub}</div>
-          </div>
-        `).join('');
-      }
-
+      // 1. Adjusted Nav Helper for Unified Comparison Chart
       let excludeDns = false;
 
       function getAdjustedNav(id) {
@@ -1535,39 +1497,6 @@
           load: sub(n.load)
         };
       }
-
-      function renderComparePanel() {
-        const scaleMax = 400;
-        const order = ['fiber300', 'vdsl50', 'measured'];
-        document.getElementById('cmpGrid').innerHTML = order.map(id => {
-          const ds = DATASETS[id];
-          const n = getAdjustedNav(id);
-          const p = ds.profile;
-          const hs = +(n.tcp + n.tls).toFixed(1);
-          const hasOutlier = n.load > 1000;
-          const rows = [
-            ['TCP + TLS Handshake', hs, hs + ' ms', '#c084fc'],
-            ['TTFB (Erstes Byte)', n.ttfb, n.ttfb + ' ms', '#f59e0b'],
-            ['FCP (Erster Inhalt)', n.fcp, n.fcp + ' ms', '#10b981'],
-            ['LCP (Hauptbild)', n.lcp, n.lcp + ' ms', '#22d3ee'],
-            [hasOutlier ? 'Kern-Seite / Load*' : 'Load (Komplett)', hasOutlier ? n.coreLoad : n.load, hasOutlier ? `${n.coreLoad} ms (Load: ${n.load} ms*)` : `${n.load} ms`, p.color]
-          ];
-          return `
-            <div class="cmp-col ${id === activeProfileId ? 'active' : ''}" data-pick="${id}" style="cursor:pointer;">
-              <h4><span>${p.name}</span><span style="font-family:var(--mono); color:${p.color}; font-size:0.88rem;">LCP ${n.lcp} ms</span></h4>
-              <div class="cmp-meta">${p.badge}${excludeDns && (ds.nav.dns || 0) > 0 ? ` • DNS −${ds.nav.dns} ms` : ''}</div>
-              ${rows.map(([lbl, val, txt, col]) => `
-                <div class="cmp-metric-row">
-                  <div class="cmp-metric-top"><span>${lbl}</span><span style="color:${col}">${txt}</span></div>
-                  <div class="cmp-track"><div class="cmp-fill" style="width:${Math.min(100, (val / scaleMax) * 100)}%; background:${col}"></div></div>
-                </div>
-              `).join('')}
-            </div>
-          `;
-        }).join('');
-      }
-      renderKpis();
-      renderComparePanel();
 
       // Unified Interactive Multi-Line Comparison Chart
       const uChartSelected = { fiber300: true, measured: true, vdsl50: true };
@@ -1683,7 +1612,6 @@
 
       document.getElementById('excludeDnsCheck')?.addEventListener('change', (e) => {
         excludeDns = e.target.checked;
-        renderComparePanel();
         renderUnifiedChart();
       });
 
@@ -2275,53 +2203,6 @@
           <div class="bar-bg"><div class="bar-fill" style="width:${(it.bytes / totalBytes) * 100}%; background:${it.color}"></div></div>
         </div>
       `).join('');
-
-      function switchProfile(profileId) {
-        activeProfileId = profileId;
-        curDataset = DATASETS[profileId];
-        document.querySelectorAll('.conn-btn').forEach(b => {
-          b.classList.toggle('active', b.dataset.profile === profileId);
-        });
-        renderKpis();
-        renderComparePanel();
-        rebuildWaterfallData();
-        renderConcurrencyGraph();
-        renderWaterfall();
-        renderReqDetail(enrichedReqs[selectedReqIdx] || enrichedReqs[0]);
-
-        // Update filmstrip labels to match active profile milestones
-        const n = curDataset.nav;
-        const fts = [0, Math.round(n.fcp), Math.round(n.lcp), Math.round(n.coreLoad || n.load)];
-        const fLabels = [
-          '0 ms — Start',
-          `${Math.round(n.fcp)} ms — FCP`,
-          `${Math.round(n.lcp)} ms — LCP`,
-          `${Math.round(n.load)} ms — Load`
-        ];
-        filmstrip.querySelectorAll('.film-item').forEach((el, i) => {
-          el.dataset.ts = fts[i];
-          const tsEl = el.querySelector('.film-ts');
-          if (tsEl) tsEl.textContent = fLabels[i];
-        });
-
-        setTime(Math.min(currentMs, MAX_MS_CUR));
-      }
-
-      document.getElementById('connBar').addEventListener('click', (e) => {
-        const btn = e.target.closest('.conn-btn');
-        if (!btn) return;
-        switchProfile(btn.dataset.profile);
-      });
-
-      document.getElementById('compareCheck').addEventListener('change', (e) => {
-        document.getElementById('comparePanel').classList.toggle('open', e.target.checked);
-      });
-
-      document.getElementById('cmpGrid').addEventListener('click', (e) => {
-        const col = e.target.closest('.cmp-col');
-        if (!col) return;
-        switchProfile(col.dataset.pick);
-      });
 
       // Init
       renderWaterfall();
