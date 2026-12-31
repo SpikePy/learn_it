@@ -1048,14 +1048,14 @@
               <span class="u-dot" style="background:#10b981;"></span>
               <span>🚀 Glasfaser 300</span>
             </label>
-            <label class="uchart-pill on" data-uprof="measured" style="--pill-col:#22d3ee;">
+            <label class="uchart-pill on" data-uprof="measured" style="--pill-col:#009fe3;">
               <input type="checkbox" checked />
-              <span class="u-dot" style="background:#22d3ee;"></span>
+              <span class="u-dot" style="background:#009fe3;"></span>
               <span>📡 Kabel (PŸUR)</span>
             </label>
-            <label class="uchart-pill on" data-uprof="vdsl50" style="--pill-col:#f59e0b;">
+            <label class="uchart-pill on" data-uprof="vdsl50" style="--pill-col:#e20074;">
               <input type="checkbox" checked />
-              <span class="u-dot" style="background:#f59e0b;"></span>
+              <span class="u-dot" style="background:#e20074;"></span>
               <span>☎️ VDSL (Telekom)</span>
             </label>
           </div>
@@ -1277,7 +1277,8 @@
           badge: 'Echte Messung • RTT ~15 ms',
           rttMs: 15,
           bwMbps: 100,
-          color: '#22d3ee',
+          color: '#009fe3',
+          textColor: '#ffffff',
           isSimulated: false
         },
         fiber300: {
@@ -1287,6 +1288,7 @@
           rttMs: 4.5,
           bwMbps: 300,
           color: '#10b981',
+          textColor: '#06101d',
           isSimulated: true
         },
         vdsl50: {
@@ -1295,7 +1297,8 @@
           badge: 'Echte Messung • Telekom VDSL • DNS 22,7 ms / TCP 14,5 ms',
           rttMs: 12,
           bwMbps: 50,
-          color: '#f59e0b',
+          color: '#e20074',
+          textColor: '#ffffff',
           isSimulated: false
         }
       };
@@ -1538,7 +1541,7 @@
           ];
 
           body.innerHTML = axisHtml + metrics.map(m => {
-            const vals = activeIds.map(id => ({ id, val: m.fn(getAdjustedNav(id)), col: DATASETS[id].profile.color }));
+            const vals = activeIds.map(id => ({ id, val: m.fn(getAdjustedNav(id)), col: DATASETS[id].profile.color, txtCol: DATASETS[id].profile.textColor || '#06101d' }));
             const bestVal = Math.min(...vals.map(v => v.val));
             return `
               <div class="uchart-group">
@@ -1552,7 +1555,7 @@
                     const isBest = activeIds.length > 1 && v.val === bestVal && bestVal > 0;
                     return `
                       <div class="uchart-bar-row" title="${shortLabel[v.id]} — ${m.label}: ${v.val} ms">
-                        <div class="uchart-bar-fill" style="width:${Math.max(1.2, pct)}%; background:${v.col};">
+                        <div class="uchart-bar-fill" style="width:${Math.max(1.2, pct)}%; background:${v.col}; color:${v.txtCol};">
                           ${pct >= 18 ? shortLabel[v.id] : ''}
                         </div>
                         <span class="uchart-bar-val" style="color:${v.col};">${v.val} ms${isBest ? ' 🏆' : ''}</span>
