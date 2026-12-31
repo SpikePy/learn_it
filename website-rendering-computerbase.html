@@ -812,6 +812,197 @@
     }
     .cmp-note strong { color: var(--text); }
 
+    /* Unified Interactive Comparison Chart */
+    .uchart-box {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 14px 0 16px;
+    }
+    .uchart-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .uchart-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .uchart-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.18s ease;
+    }
+    .uchart-pill input { display: none; }
+    .uchart-pill .u-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      opacity: 0.35;
+      transition: opacity 0.18s;
+    }
+    .uchart-pill.on {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--pill-col, var(--cyan));
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
+    }
+    .uchart-pill.on .u-dot { opacity: 1; }
+    .uchart-modes {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .uchart-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .uchart-mode-btn.active {
+      background: rgba(34, 211, 238, 0.18);
+      color: var(--cyan);
+    }
+    .uchart-axis {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-left: 155px;
+      margin-bottom: 6px;
+      padding-right: 6px;
+    }
+    .uchart-group {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.09);
+    }
+    .uchart-group:last-child { border-bottom: none; }
+    .uchart-metric-lbl {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .uchart-metric-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .uchart-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      position: relative;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(148, 163, 184, 0.09) 0,
+        rgba(148, 163, 184, 0.09) 1px,
+        transparent 1px,
+        transparent 25%
+      );
+      padding: 2px 0;
+    }
+    .uchart-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 20px;
+    }
+    .uchart-bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      min-width: 3px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      padding-left: 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #06101d;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .uchart-bar-val {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .uchart-stack-track {
+      display: flex;
+      height: 28px;
+      border-radius: 7px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.04);
+      width: 100%;
+    }
+    .uchart-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #070b14;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: width 0.35s ease;
+    }
+    .uchart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .uchart-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .uchart-legend i {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    @media (max-width: 680px) {
+      .uchart-group { grid-template-columns: 1fr; gap: 5px; }
+      .uchart-axis { margin-left: 0; }
+    }
+
   </style>
 </head>
 <body>
@@ -857,9 +1048,39 @@
 
     <div class="compare-panel open" id="comparePanel">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <h3 style="font-size:1.05rem;">📊 Direkt-Vergleich: Glasfaser 300 Mbit/s vs. Echte Messung vs. VDSL 50 Mbit/s</h3>
-        <span style="font-size:0.78rem; color:var(--muted);">2 echte Chromium-Messungen (PŸUR Kabel & Telekom VDSL) + Glasfaser-300-Referenzmodell</span>
+        <h3 style="font-size:1.05rem;">📊 Direkt-Vergleich: Glasfaser 300 Mbit/s vs. PŸUR Kabel vs. Telekom VDSL</h3>
+        <span style="font-size:0.78rem; color:var(--muted);">2 echte Chromium-Messungen (PŸUR Kabel &amp; Telekom VDSL) + Glasfaser-300-Referenzmodell</span>
       </div>
+
+      <!-- Unified Interactive Comparison Chart -->
+      <div class="uchart-box" id="unifiedChartBox">
+        <div class="uchart-toolbar">
+          <div class="uchart-toggles" id="uchartToggles">
+            <span style="font-size:0.78rem; color:var(--muted); margin-right:2px;">Anzeigen:</span>
+            <label class="uchart-pill on" data-uprof="fiber300" style="--pill-col:#10b981;">
+              <input type="checkbox" checked />
+              <span class="u-dot" style="background:#10b981;"></span>
+              <span>🚀 Glasfaser 300</span>
+            </label>
+            <label class="uchart-pill on" data-uprof="measured" style="--pill-col:#22d3ee;">
+              <input type="checkbox" checked />
+              <span class="u-dot" style="background:#22d3ee;"></span>
+              <span>📡 Kabel (PŸUR)</span>
+            </label>
+            <label class="uchart-pill on" data-uprof="vdsl50" style="--pill-col:#f59e0b;">
+              <input type="checkbox" checked />
+              <span class="u-dot" style="background:#f59e0b;"></span>
+              <span>☎️ VDSL (Telekom)</span>
+            </label>
+          </div>
+          <div class="uchart-modes" id="uchartModes">
+            <button class="uchart-mode-btn active" data-umode="grouped" type="button">📊 Metriken vergleichen</button>
+            <button class="uchart-mode-btn" data-umode="stacked" type="button">⏱ Phasen-Zeitachse</button>
+          </div>
+        </div>
+        <div id="unifiedChartBody"></div>
+      </div>
+
       <div class="cmp-grid" id="cmpGrid"></div>
       <div class="cmp-note">
         💡 <strong>Praxis-Erkenntnisse aus deinen beiden echten Live-Messungen (PŸUR Kabel vs. Telekom VDSL):</strong><br>
@@ -1319,6 +1540,134 @@
       }
       renderKpis();
       renderComparePanel();
+
+      // Unified Interactive Multi-Line Comparison Chart
+      const uChartSelected = { fiber300: true, measured: true, vdsl50: true };
+      let uChartMode = 'grouped';
+
+      function renderUnifiedChart() {
+        const body = document.getElementById('unifiedChartBody');
+        if (!body) return;
+        const activeIds = ['fiber300', 'measured', 'vdsl50'].filter(id => uChartSelected[id]);
+        if (!activeIds.length) {
+          body.innerHTML = `<div style="padding:18px;text-align:center;color:var(--muted);font-size:0.86rem;">Wähle oben mindestens eine Leitungsart aus, um das Diagramm anzuzeigen.</div>`;
+          return;
+        }
+
+        const shortLabel = {
+          fiber300: 'Glasfaser 300',
+          measured: 'Kabel (PŸUR)',
+          vdsl50: 'VDSL (Telekom)'
+        };
+
+        const maxVal = Math.max(400, ...activeIds.map(id => Math.ceil((DATASETS[id].nav.load + 20) / 50) * 50));
+        const ticks = [0, Math.round(maxVal * 0.25), Math.round(maxVal * 0.5), Math.round(maxVal * 0.75), maxVal];
+        const axisHtml = `<div class="uchart-axis">${ticks.map(t => `<span>${t} ms</span>`).join('')}</div>`;
+
+        if (uChartMode === 'grouped') {
+          const metrics = [
+            { label: 'DNS-Lookup', sub: 'Namensauflösung', fn: n => +(n.dns || 0).toFixed(1) },
+            { label: 'TCP + TLS', sub: 'Verbindungsaufbau', fn: n => +(n.tcp + n.tls).toFixed(1) },
+            { label: 'TTFB', sub: 'Erstes Byte', fn: n => +n.ttfb.toFixed(1) },
+            { label: 'FCP', sub: 'Erster sichtbarer Text', fn: n => +n.fcp.toFixed(1) },
+            { label: 'LCP', sub: 'Hauptbild gerendert', fn: n => +n.lcp.toFixed(1) },
+            { label: 'Load komplett', sub: 'Alle 36 Requests', fn: n => +n.load.toFixed(1) }
+          ];
+
+          body.innerHTML = axisHtml + metrics.map(m => {
+            const vals = activeIds.map(id => ({ id, val: m.fn(DATASETS[id].nav), col: DATASETS[id].profile.color }));
+            const bestVal = Math.min(...vals.map(v => v.val));
+            return `
+              <div class="uchart-group">
+                <div>
+                  <div class="uchart-metric-lbl">${m.label}</div>
+                  <div class="uchart-metric-sub">${m.sub}</div>
+                </div>
+                <div class="uchart-bars">
+                  ${vals.map(v => {
+                    const pct = Math.min(100, (v.val / maxVal) * 100);
+                    const isBest = activeIds.length > 1 && v.val === bestVal && bestVal > 0;
+                    return `
+                      <div class="uchart-bar-row" title="${shortLabel[v.id]} — ${m.label}: ${v.val} ms">
+                        <div class="uchart-bar-fill" style="width:${Math.max(1.2, pct)}%; background:${v.col};">
+                          ${pct >= 18 ? shortLabel[v.id] : ''}
+                        </div>
+                        <span class="uchart-bar-val" style="color:${v.col};">${v.val} ms${isBest ? ' 🏆' : ''}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          // Stacked timeline phases from 0 ms -> Load
+          body.innerHTML = axisHtml + activeIds.map(id => {
+            const n = DATASETS[id].nav;
+            const p = DATASETS[id].profile;
+            const dns = Math.max(0, n.dns || 0);
+            const hs = Math.max(0, n.tcp + n.tls);
+            const wait = Math.max(0, n.ttfb - dns - hs);
+            const toFcp = Math.max(0, n.fcp - n.ttfb);
+            const toLcp = Math.max(0, n.lcp - n.fcp);
+            const toLoad = Math.max(0, n.load - Math.max(n.lcp, n.fcp));
+            const segs = [
+              { lbl: 'DNS', v: dns, col: '#94a3b8' },
+              { lbl: 'TCP+TLS', v: hs, col: '#c084fc' },
+              { lbl: 'Server/TTFB', v: wait, col: '#f59e0b' },
+              { lbl: '→ FCP', v: toFcp, col: '#10b981' },
+              { lbl: '→ LCP', v: toLcp, col: '#22d3ee' },
+              { lbl: '→ Load', v: toLoad, col: '#3b82f6' }
+            ];
+            return `
+              <div class="uchart-group">
+                <div>
+                  <div class="uchart-metric-lbl" style="color:${p.color};">${shortLabel[id]}</div>
+                  <div class="uchart-metric-sub">Gesamt: <strong>${n.load} ms</strong></div>
+                </div>
+                <div class="uchart-stack-track">
+                  ${segs.map(s => {
+                    const pct = (s.v / maxVal) * 100;
+                    if (pct <= 0.1) return '';
+                    return `<div class="uchart-seg" style="width:${pct}%; background:${s.col};" title="${shortLabel[id]} • ${s.lbl}: ${s.v.toFixed(1)} ms">${pct >= 9 ? Math.round(s.v) + 'ms' : ''}</div>`;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('') + `
+            <div class="uchart-legend">
+              <span><i style="background:#94a3b8"></i>DNS</span>
+              <span><i style="background:#c084fc"></i>TCP + TLS</span>
+              <span><i style="background:#f59e0b"></i>Server-Wait → TTFB</span>
+              <span><i style="background:#10b981"></i>TTFB → FCP</span>
+              <span><i style="background:#22d3ee"></i>FCP → LCP</span>
+              <span><i style="background:#3b82f6"></i>LCP → Load</span>
+            </div>
+          `;
+        }
+      }
+
+      document.querySelectorAll('#uchartToggles .uchart-pill').forEach(pill => {
+        pill.addEventListener('click', (e) => {
+          e.preventDefault();
+          const id = pill.dataset.uprof;
+          uChartSelected[id] = !uChartSelected[id];
+          pill.classList.toggle('on', uChartSelected[id]);
+          const cb = pill.querySelector('input');
+          if (cb) cb.checked = uChartSelected[id];
+          renderUnifiedChart();
+        });
+      });
+
+      document.querySelectorAll('#uchartModes .uchart-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          uChartMode = btn.dataset.umode;
+          document.querySelectorAll('#uchartModes .uchart-mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderUnifiedChart();
+        });
+      });
+
+      renderUnifiedChart();
 
       // 2. Pipeline Steps
       const PIPELINE = [
