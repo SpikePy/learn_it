@@ -457,6 +457,11 @@ Protokoll   Hostname    Port   Pfad     Query-Params  Anker (nur lokal im Browse
             <li><strong>SMB (Port 445) &amp; NFS (Port 2049):</strong> Netzwerk-Dateifreigaben (Netzlaufwerke im Büro oder NAS wie Synology/TrueNAS).</li>
             <li><strong>E-Mail-Trio:</strong> <strong>SMTP</strong> (Port 587/465) zum Versenden, <strong>IMAP</strong> (Port 993) zum Synchronisieren auf Handy &amp; PC (Mails bleiben auf dem Server), veraltetes <strong>POP3</strong> (lädt Mails meist herunter und löscht sie auf dem Server).</li>
           </ul>
+          <div class="callout tip">
+            <strong>🔬 Passender Deep-Dive im Themen-Hub:</strong>
+            Willst du anhand echter Messdaten live sehen, wie ein Browser eine reale Webseite (<em>computerbase.de</em>) von DNS &amp; TLS bis zum fertigen Pixel lädt und rendert?
+            <div style="margin-top:8px;"><a class="btn btn-primary btn-sm" href="../website-rendering-computerbase.html" target="_blank" rel="noopener">🌐 Browser-Rendering-Visualisierung öffnen ↗</a></div>
+          </div>
         `
       }
     ],

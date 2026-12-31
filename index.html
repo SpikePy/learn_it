@@ -1,130 +1,366 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NetCraft Academy — Interaktiver Netzwerkkurs (Theorie &amp; Praxis)</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <title>Learn Hub — Interaktive IT- &amp; Netzwerkkurse</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --card: #151f35;
+      --card-hover: #1b2844;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.4);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --violet: #a78bfa;
+      --amber: #f59e0b;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "Fira Code", Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.1), transparent 45%),
+                  radial-gradient(circle at 85% 20%, rgba(167, 139, 250, 0.08), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--cyan);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 36px 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title h2 {
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title span {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    /* Featured Course Card */
+    .featured-card {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.55), 0 0 28px rgba(56, 189, 248, 0.14);
+    }
+
+    .featured-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.65), 0 0 36px rgba(56, 189, 248, 0.25);
+    }
+
+    .featured-body {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .featured-media {
+      position: relative;
+      background: #0a101f;
+      min-height: 220px;
+    }
+
+    .featured-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .featured-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--card) 0%, transparent 25%);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+    }
+
+    .tag.emerald { background: rgba(16, 185, 129, 0.16); color: var(--emerald); }
+    .tag.violet { background: rgba(167, 139, 250, 0.16); color: var(--violet); }
+    .tag.amber { background: rgba(245, 158, 11, 0.16); color: var(--amber); }
+
+    .featured-body h3 {
+      font-size: 1.55rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .featured-body p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    /* Deep-Dive Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .topic-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .topic-card:hover {
+      background: var(--card-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .topic-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .topic-card h3 {
+      font-size: 1.15rem;
+      line-height: 1.3;
+    }
+
+    .topic-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .topic-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 64px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    @media (max-width: 780px) {
+      .featured-card { grid-template-columns: 1fr; }
+      .featured-media::after { background: linear-gradient(0deg, var(--card) 0%, transparent 35%); }
+    }
+  </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Mobile Sidebar Overlay -->
-    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+  <main class="container">
+    <header class="hero">
+      <div class="eyebrow">🚀 Interaktiver IT-Lern-Hub</div>
+      <h1>Technik visuell verstehen &amp; praktisch meistern</h1>
+      <p>Sammlung interaktiver Kurse, Live-Simulationen und technischer Deep-Dive-Visualisierungen — direkt im Browser, ohne Installation.</p>
+    </header>
 
-    <!-- Left Navigation Sidebar -->
-    <aside id="sidebar" class="sidebar">
-      <div class="sidebar-header">
-        <div class="brand" id="brand-home" role="button" tabindex="0">
-          <div class="brand-icon">
-            <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
-              <circle cx="16" cy="6" r="3.5" stroke="currentColor" stroke-width="2"/>
-              <circle cx="6" cy="24" r="3.5" stroke="currentColor" stroke-width="2"/>
-              <circle cx="26" cy="24" r="3.5" stroke="currentColor" stroke-width="2"/>
-              <path d="M14 9L8 21M18 9L24 21M9.5 24H22.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="16" cy="17" r="2.2" fill="currentColor"/>
-            </svg>
-          </div>
-          <div>
-            <div class="brand-title">NetCraft Academy</div>
-            <div class="brand-sub">Netzwerke verstehen &amp; meistern</div>
-          </div>
-        </div>
-        <button id="sidebar-close" class="icon-btn mobile-only" aria-label="Menü schließen">✕</button>
-      </div>
-
-      <!-- Overall Course Progress -->
-      <div class="sidebar-progress-box">
-        <div class="progress-meta">
-          <span>Kursfortschritt</span>
-          <strong id="sidebar-progress-pct">0%</strong>
-        </div>
-        <div class="progress-track">
-          <div id="sidebar-progress-fill" class="progress-fill" style="width: 0%"></div>
-        </div>
-        <div class="progress-stats-mini">
-          <span id="sidebar-lessons-count">0/10 Lektionen</span>
-          <span id="sidebar-quiz-score">0 Punkte</span>
-        </div>
-      </div>
-
-      <!-- Navigation Links -->
-      <nav class="sidebar-nav">
-        <div class="nav-section-label">Übersicht</div>
-        <button class="nav-item active" data-view="dashboard">
-          <span class="nav-icon">🏠</span>
-          <span class="nav-text">Dashboard &amp; Kursplan</span>
-        </button>
-        <button class="nav-item" data-view="cheatsheet">
-          <span class="nav-icon">⚡</span>
-          <span class="nav-text">Windows &amp; Linux Spickzettel</span>
-        </button>
-
-        <div class="nav-section-label">Lehrplan (16 Module · ~41h)</div>
-        <div id="lesson-nav-list" class="lesson-nav-list">
-          <!-- Populated dynamically -->
-        </div>
-
-        <div class="nav-section-label">Abschluss</div>
-        <button class="nav-item nav-exam" data-view="exam">
-          <span class="nav-icon">🏆</span>
-          <span class="nav-text">Abschlussprüfung (30 Fragen)</span>
-          <span id="nav-exam-badge" class="nav-badge">Offen</span>
-        </button>
-      </nav>
-
-      <div class="sidebar-footer">
-        <div class="save-status" id="save-status">
-          <span class="status-dot"></span>
-          <span>Automatisch gespeichert</span>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main Content Area -->
-    <div class="main-wrapper">
-      <!-- Top Bar -->
-      <header class="topbar">
-        <div class="topbar-left">
-          <button id="menu-toggle" class="icon-btn mobile-only" aria-label="Menü öffnen">☰</button>
-          <div id="topbar-breadcrumb" class="breadcrumb">Dashboard</div>
-        </div>
-        <div class="topbar-right">
-          <div class="topbar-pill" title="Deine gesamte Lernzeit in diesem Kurs">
-            <span>⏱</span>
-            <span id="topbar-timer">00:00</span>
-          </div>
-          <button id="btn-export" class="btn btn-ghost btn-sm" title="Fortschritt & Antworten als JSON sichern">
-            💾 Backup
-          </button>
-          <button id="btn-import" class="btn btn-ghost btn-sm" title="Gesicherten Fortschritt laden">
-            📂 Laden
-          </button>
-          <input type="file" id="import-file-input" accept=".json" hidden />
-          <button id="btn-theme" class="icon-btn" title="Hell-/Dunkelmodus wechseln" aria-label="Theme wechseln">
-            🌙
-          </button>
-        </div>
-      </header>
-
-      <!-- Dynamic Page Container -->
-      <main id="main-content" class="main-content">
-        <!-- Rendered by app.js -->
-      </main>
+    <!-- Courses Section -->
+    <div class="section-title">
+      <h2>📚 Komplettkurse</h2>
+      <span>1 Kurs aktiv · erweiterbar</span>
     </div>
-  </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <a class="featured-card" href="networking/index.html">
+      <div class="featured-body">
+        <div class="tags">
+          <span class="tag">16 Module · ~41 Std.</span>
+          <span class="tag emerald">16 Interaktive Labs</span>
+          <span class="tag violet">134 Tests &amp; Zertifikat</span>
+          <span class="tag amber" id="net-progress-badge" style="display:none;"></span>
+        </div>
+        <h3>NetCraft Academy — Netzwerke von Grund auf</h3>
+        <p>Vom Bit &amp; OSI-Modell über Kabel, Switches, Binärsystem, IPv4-Subnetting, Routing/NAT, IPv6, TCP/UDP, DNS/DHCP und HTTP/TLS bis zu VLANs, Firewalls, Docker, Windows/Linux-Praxis und Wireshark-Troubleshooting.</p>
+        <div class="cta-row">
+          <span class="cta-pill">Kurs öffnen →</span>
+          <span style="font-size:0.82rem;color:var(--muted);">Fortschritt wird automatisch gespeichert</span>
+        </div>
+      </div>
+      <div class="featured-media">
+        <img src="networking/assets/images/hero-network.jpg" alt="NetCraft Academy Netzwerkkurs" />
+      </div>
+    </a>
 
-  <!-- Scripts (Classic order for both file:// and http:// compatibility) -->
-  <script src="js/state.js"></script>
-  <script src="js/lessons-phase1.js"></script>
-  <script src="js/lessons-phase2.js"></script>
-  <script src="js/lessons-phase3.js"></script>
-  <script src="js/lessons-phase4.js"></script>
-  <script src="js/lessons-phase5.js"></script>
-  <script src="js/exam.js"></script>
-  <script src="js/labs.js"></script>
-  <script src="js/app.js"></script>
+    <!-- Standalone Interactive Deep-Dives -->
+    <div class="section-title">
+      <h2>🔬 Interaktive Deep-Dive-Visualisierungen</h2>
+      <span>2 Themen</span>
+    </div>
+
+    <section class="grid">
+      <a class="topic-card" href="vpn-visualisierung.html">
+        <div class="topic-icon">🛡</div>
+        <div class="tags">
+          <span class="tag emerald">Sicherheit &amp; Datenschutz</span>
+          <span class="tag">Interaktiv</span>
+        </div>
+        <h3>VPN Interaktiv Erklärt — Funktion, Nutzen &amp; Praxis</h3>
+        <p>Verfolge visuell, wie ein verschlüsselter VPN-Tunnel deinen Datenverkehr vor öffentlichem WLAN und Providern schützt — inkl. Praxis-Szenarien und Vergleich mit ungeschütztem Traffic.</p>
+        <div class="topic-footer">
+          <span>Visualisierung starten</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <a class="topic-card" href="website-rendering-computerbase.html">
+        <div class="topic-icon">🌐</div>
+        <div class="tags">
+          <span class="tag violet">Web &amp; Browser-Engine</span>
+          <span class="tag amber">Echte Messdaten</span>
+        </div>
+        <h3>Wie ein Browser eine Webseite lädt &amp; rendert</h3>
+        <p>Von der URL-Eingabe bis zum fertigen Pixel am Beispiel von <em>computerbase.de</em>: DNS, TCP, TLS, HTTP-Waterfall, HTML/CSS-Parsing, DOM, Render Tree und Layout anhand realer Messdaten.</p>
+        <div class="topic-footer">
+          <span>Visualisierung starten</span>
+          <span>→</span>
+        </div>
+      </a>
+    </section>
+
+    <footer>
+      Gehostet auf GitHub Pages · <a href="https://github.com/SpikePy/learn_networking" target="_blank" rel="noopener">GitHub Repository</a>
+    </footer>
+  </main>
+
+  <script>
+    // Show live saved progress from NetCraft Academy if available in localStorage
+    try {
+      const raw = localStorage.getItem("netcraft_course_state_v1");
+      if (raw) {
+        const s = JSON.parse(raw);
+        const done = Object.keys(s.completedLessons || {}).length;
+        const badge = document.getElementById("net-progress-badge");
+        if (badge && done > 0) {
+          badge.style.display = "inline-block";
+          badge.textContent = `✓ Dein Stand: ${done}/16 Module`;
+        }
+      }
+    } catch (_) {}
+  </script>
 </body>
 </html>

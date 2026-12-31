@@ -229,6 +229,11 @@ window.NETCRAFT_LESSONS.push(
             <li><strong>IPsec:</strong> Klassischer Industriestandard für Site-to-Site-Tunnel zwischen zwei Firmen-Routern.</li>
           </ul>
           <p><strong>Split-Tunnel vs. Full-Tunnel:</strong> Beim <em>Full-Tunnel</em> geht dein <strong>gesamter</strong> Internetverkehr durch das VPN (ideal im unsicheren Café-WLAN). Beim <em>Split-Tunnel</em> geht nur Firmen-/Heimnetz-Verkehr durch den Tunnel, normales YouTube-Streaming bleibt direkt (schneller!).</p>
+          <div class="callout tip">
+            <strong>🔬 Passender Deep-Dive im Themen-Hub:</strong>
+            Erlebe VPN-Tunneling, Verschlüsselung und Praxis-Szenarien in unserer eigenen interaktiven Vollbild-Visualisierung:
+            <div style="margin-top:8px;"><a class="btn btn-primary btn-sm" href="../vpn-visualisierung.html" target="_blank" rel="noopener">🛡 VPN-Visualisierung öffnen ↗</a></div>
+          </div>
         `
       },
       {
