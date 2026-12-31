@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetCraft Academy — Interaktiver Netzwerkkurs (Theorie &amp; Praxis)</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand" id="brand-home" role="button" tabindex="0">
+          <div class="brand-icon">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+              <circle cx="16" cy="6" r="3.5" stroke="currentColor" stroke-width="2"/>
+              <circle cx="6" cy="24" r="3.5" stroke="currentColor" stroke-width="2"/>
+              <circle cx="26" cy="24" r="3.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M14 9L8 21M18 9L24 21M9.5 24H22.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="16" cy="17" r="2.2" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">NetCraft Academy</div>
+            <div class="brand-sub">Netzwerke verstehen &amp; meistern</div>
+          </div>
+        </div>
+        <button id="sidebar-close" class="icon-btn mobile-only" aria-label="Menü schließen">✕</button>
+      </div>
+
+      <!-- Overall Course Progress -->
+      <div class="sidebar-progress-box">
+        <div class="progress-meta">
+          <span>Kursfortschritt</span>
+          <strong id="sidebar-progress-pct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="sidebar-progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="progress-stats-mini">
+          <span id="sidebar-lessons-count">0/10 Lektionen</span>
+          <span id="sidebar-quiz-score">0 Punkte</span>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Übersicht</div>
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">Dashboard &amp; Kursplan</span>
+        </button>
+        <button class="nav-item" data-view="cheatsheet">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-text">Windows &amp; Linux Spickzettel</span>
+        </button>
+
+        <div class="nav-section-label">Lehrplan (16 Module · ~41h)</div>
+        <div id="lesson-nav-list" class="lesson-nav-list">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="nav-section-label">Abschluss</div>
+        <button class="nav-item nav-exam" data-view="exam">
+          <span class="nav-icon">🏆</span>
+          <span class="nav-text">Abschlussprüfung (30 Fragen)</span>
+          <span id="nav-exam-badge" class="nav-badge">Offen</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="save-status" id="save-status">
+          <span class="status-dot"></span>
+          <span>Automatisch gespeichert</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="icon-btn mobile-only" aria-label="Menü öffnen">☰</button>
+          <div id="topbar-breadcrumb" class="breadcrumb">Dashboard</div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-pill" title="Deine gesamte Lernzeit in diesem Kurs">
+            <span>⏱</span>
+            <span id="topbar-timer">00:00</span>
+          </div>
+          <button id="btn-export" class="btn btn-ghost btn-sm" title="Fortschritt & Antworten als JSON sichern">
+            💾 Backup
+          </button>
+          <button id="btn-import" class="btn btn-ghost btn-sm" title="Gesicherten Fortschritt laden">
+            📂 Laden
+          </button>
+          <input type="file" id="import-file-input" accept=".json" hidden />
+          <button id="btn-theme" class="icon-btn" title="Hell-/Dunkelmodus wechseln" aria-label="Theme wechseln">
+            🌙
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Page Container -->
+      <main id="main-content" class="main-content">
+        <!-- Rendered by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (Classic order for both file:// and http:// compatibility) -->
+  <script src="js/state.js"></script>
+  <script src="js/lessons-phase1.js"></script>
+  <script src="js/lessons-phase2.js"></script>
+  <script src="js/lessons-phase3.js"></script>
+  <script src="js/lessons-phase4.js"></script>
+  <script src="js/lessons-phase5.js"></script>
+  <script src="js/exam.js"></script>
+  <script src="js/labs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
