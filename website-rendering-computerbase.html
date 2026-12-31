@@ -1078,6 +1078,13 @@
             <button class="uchart-mode-btn" data-umode="stacked" type="button">⏱ Phasen-Zeitachse</button>
           </div>
         </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <label class="compare-toggle" style="padding:5px 11px; font-size:0.79rem;">
+            <input type="checkbox" id="excludeDnsCheck" />
+            <span>⚡ DNS-Lookup rausrechnen (fairer Warm-DNS-Vergleich)</span>
+          </label>
+          <span id="dnsAdjHint" style="font-size:0.75rem; color:var(--muted); font-family:var(--mono);"></span>
+        </div>
         <div id="unifiedChartBody"></div>
       </div>
 
@@ -1508,12 +1515,33 @@
         `).join('');
       }
 
+      let excludeDns = false;
+
+      function getAdjustedNav(id) {
+        const n = DATASETS[id].nav;
+        const dns = n.dns || 0;
+        if (!excludeDns || dns <= 0) return { ...n, dns };
+        const sub = (v) => +(Math.max(0, (v || 0) - dns)).toFixed(1);
+        return {
+          ...n,
+          dns: 0,
+          ttfb: sub(n.ttfb),
+          htmlEnd: sub(n.htmlEnd),
+          domInteractive: sub(n.domInteractive),
+          dcl: sub(n.dcl),
+          fcp: sub(n.fcp),
+          lcp: sub(n.lcp),
+          coreLoad: n.coreLoad ? sub(n.coreLoad) : undefined,
+          load: sub(n.load)
+        };
+      }
+
       function renderComparePanel() {
         const scaleMax = 400;
         const order = ['fiber300', 'vdsl50', 'measured'];
         document.getElementById('cmpGrid').innerHTML = order.map(id => {
           const ds = DATASETS[id];
-          const n = ds.nav;
+          const n = getAdjustedNav(id);
           const p = ds.profile;
           const hs = +(n.tcp + n.tls).toFixed(1);
           const hasOutlier = n.load > 1000;
@@ -1527,7 +1555,7 @@
           return `
             <div class="cmp-col ${id === activeProfileId ? 'active' : ''}" data-pick="${id}" style="cursor:pointer;">
               <h4><span>${p.name}</span><span style="font-family:var(--mono); color:${p.color}; font-size:0.88rem;">LCP ${n.lcp} ms</span></h4>
-              <div class="cmp-meta">${p.badge}</div>
+              <div class="cmp-meta">${p.badge}${excludeDns && (ds.nav.dns || 0) > 0 ? ` • DNS −${ds.nav.dns} ms` : ''}</div>
               ${rows.map(([lbl, val, txt, col]) => `
                 <div class="cmp-metric-row">
                   <div class="cmp-metric-top"><span>${lbl}</span><span style="color:${col}">${txt}</span></div>
@@ -1547,7 +1575,13 @@
 
       function renderUnifiedChart() {
         const body = document.getElementById('unifiedChartBody');
+        const hint = document.getElementById('dnsAdjHint');
         if (!body) return;
+        if (hint) {
+          hint.textContent = excludeDns
+            ? `Aktiv: DNS-Zeit abgezogen (VDSL −${DATASETS.vdsl50.nav.dns || 0} ms, Kabel −${DATASETS.measured.nav.dns || 0} ms)`
+            : 'Inkl. echtem DNS-Lookup (VDSL Cold-DNS: 22,7 ms)';
+        }
         const activeIds = ['fiber300', 'measured', 'vdsl50'].filter(id => uChartSelected[id]);
         if (!activeIds.length) {
           body.innerHTML = `<div style="padding:18px;text-align:center;color:var(--muted);font-size:0.86rem;">Wähle oben mindestens eine Leitungsart aus, um das Diagramm anzuzeigen.</div>`;
@@ -1560,13 +1594,13 @@
           vdsl50: 'VDSL (Telekom)'
         };
 
-        const maxVal = Math.max(400, ...activeIds.map(id => Math.ceil((DATASETS[id].nav.load + 20) / 50) * 50));
+        const maxVal = Math.max(400, ...activeIds.map(id => Math.ceil((getAdjustedNav(id).load + 20) / 50) * 50));
         const ticks = [0, Math.round(maxVal * 0.25), Math.round(maxVal * 0.5), Math.round(maxVal * 0.75), maxVal];
         const axisHtml = `<div class="uchart-axis">${ticks.map(t => `<span>${t} ms</span>`).join('')}</div>`;
 
         if (uChartMode === 'grouped') {
           const metrics = [
-            { label: 'DNS-Lookup', sub: 'Namensauflösung', fn: n => +(n.dns || 0).toFixed(1) },
+            ...(!excludeDns ? [{ label: 'DNS-Lookup', sub: 'Namensauflösung', fn: n => +(n.dns || 0).toFixed(1) }] : []),
             { label: 'TCP + TLS', sub: 'Verbindungsaufbau', fn: n => +(n.tcp + n.tls).toFixed(1) },
             { label: 'TTFB', sub: 'Erstes Byte', fn: n => +n.ttfb.toFixed(1) },
             { label: 'FCP', sub: 'Erster sichtbarer Text', fn: n => +n.fcp.toFixed(1) },
@@ -1575,7 +1609,7 @@
           ];
 
           body.innerHTML = axisHtml + metrics.map(m => {
-            const vals = activeIds.map(id => ({ id, val: m.fn(DATASETS[id].nav), col: DATASETS[id].profile.color }));
+            const vals = activeIds.map(id => ({ id, val: m.fn(getAdjustedNav(id)), col: DATASETS[id].profile.color }));
             const bestVal = Math.min(...vals.map(v => v.val));
             return `
               <div class="uchart-group">
@@ -1603,7 +1637,7 @@
         } else {
           // Stacked timeline phases from 0 ms -> Load
           body.innerHTML = axisHtml + activeIds.map(id => {
-            const n = DATASETS[id].nav;
+            const n = getAdjustedNav(id);
             const p = DATASETS[id].profile;
             const dns = Math.max(0, n.dns || 0);
             const hs = Math.max(0, n.tcp + n.tls);
@@ -1636,7 +1670,7 @@
             `;
           }).join('') + `
             <div class="uchart-legend">
-              <span><i style="background:#94a3b8"></i>DNS</span>
+              ${!excludeDns ? '<span><i style="background:#94a3b8"></i>DNS</span>' : ''}
               <span><i style="background:#c084fc"></i>TCP + TLS</span>
               <span><i style="background:#f59e0b"></i>Server-Wait → TTFB</span>
               <span><i style="background:#10b981"></i>TTFB → FCP</span>
@@ -1646,6 +1680,12 @@
           `;
         }
       }
+
+      document.getElementById('excludeDnsCheck')?.addEventListener('change', (e) => {
+        excludeDns = e.target.checked;
+        renderComparePanel();
+        renderUnifiedChart();
+      });
 
       document.querySelectorAll('#uchartToggles .uchart-pill').forEach(pill => {
         pill.addEventListener('click', (e) => {
